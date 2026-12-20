@@ -1,0 +1,247 @@
+{
+  "new_challenges": [
+    {
+      "id": "XA-CLAIM-EVIDENCE_GAP-IDENTIFIABILITY",
+      "target": "C-DESIGN-IDENTIFIABILITY",
+      "attack": "evidence_gap",
+      "argument": "The paper states that an order constraint on component means (µ1(x) ≤ … ≤ µK(x)) is added to ensure model identifiability, but provides no proof, figure, or table supporting that this constraint indeed guarantees identifiability for the SCGMM model. The claim is asserted in Section 3.2 without any accompanying justification.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "none",
+          "note": "No proof or supporting argument is provided in the text."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-EVIDENCE_GAP-SURROGATE",
+      "target": "C-THM-SURROGATE_LOWER_BOUND",
+      "attack": "evidence_gap",
+      "argument": "The theorem claims that the surrogate loss used in the majorization‑minimization algorithm lower‑bounds the original Wasserstein objective, yet the paper offers no proof, figure, or table to substantiate this lower‑bound relationship. The statement appears in Section 3.4 but is not backed by any derivation or empirical evidence.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "none",
+          "note": "No derivation or supporting evidence is presented in the excerpt."
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-BOOSTING_INTEGRATION",
+      "target": "C-DESIGN-BOOSTING_INTEGRATION",
+      "attack": "evidence_gap",
+      "argument": "The claim that integrating the WDL algorithm with boosting enables distributional learning between G and X in the product space F⊗T is marked as ASSERTED and has no supporting evidence in the excerpt (source: Sec 3.4 | evidence: none). No theorem, proof, figure, or experimental result is provided to substantiate this design claim.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "Sec 3.4",
+          "note": "No code or algorithmic description linking boosting to distributional learning is presented."
+        }
+      ]
+    },
+    {
+      "id": "XA-THM-WDL_RECOVERY",
+      "target": "C-THM-WDL_RECOVERY",
+      "attack": "scope_overreach",
+      "argument": "The theorem is labeled SHOWN and supported only by Figure 2 and Table 1, which report results from a single simulation study with specific noise levels. The claim that the WDL framework \"accurately recovers\" the parameter functions for any data generated under the Gaussian mixture model overstates the evidence, which is limited to a narrow experimental setting.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 2",
+          "note": "Shows recovery for a few noise levels only."
+        },
+        {
+          "type": "table",
+          "ref": "Table 1",
+          "note": "Provides quantitative recovery metrics for the same limited simulations."
+        }
+      ]
+    },
+    {
+      "id": "XA-THM-WDL_CROSS_VALIDATION",
+      "target": "C-THM-WDL_CROSS_VALIDATION",
+      "attack": "evidence_gap",
+      "argument": "The paper states that the Wasserstein distributional learning model is evaluated using a nested five‑fold cross‑validation scheme with hyper‑parameter selection for learning rate and number of iterations. The only evidence cited is Figure 3, which displays a single training/validation split and the resulting loss curve. No figure or table in the excerpt shows the nested five‑fold structure or the hyper‑parameter tuning process, nor does the text provide a detailed description of the nested scheme. Thus the claim is not directly supported by the provided evidence.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 3",
+          "note": "Shows only one split, no nested CV"
+        }
+      ]
+    },
+    {
+      "id": "XA-EMPIRICAL-WDL_NOISE_ROBUSTNESS",
+      "target": "C-EMPIRICAL-WDL_NOISE_ROBUSTNESS",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that WDL maintains lower Wasserstein loss than global Fréchet regression across noise levels ω=0.1, 0.3, 0.5, as shown in Table A2. However, Table A2 in the provided excerpt lists only the Wasserstein loss values for WDL and does not include the corresponding loss values for global Fréchet regression at the same noise levels. Without a direct comparison in the table, the claim that WDL is lower than the baseline cannot be verified from the evidence.",
+      "evidence": [
+        {
+          "type": "table",
+          "ref": "Table A2",
+          "note": "Contains only WDL loss values, no baseline"
+        }
+      ]
+    },
+    {
+      "id": "XA-EM-1",
+      "target": "C-EMPIRICAL-WDL_NONLINEAR_PRESERVATION",
+      "attack": "evidence_gap",
+      "argument": "The claim states that WDL preserves the true nonlinear association between covariates and response, outperforming linear baselines. The provided evidence is only a reference to Table 2, but the excerpt of Table 2 is incomplete and does not show any quantitative comparison, the definition of “true nonlinear association”, or the specific linear baselines used. Without a full table or a description of the evaluation metric, the claim cannot be verified from the excerpt.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Table 2",
+          "note": "Incomplete table excerpt; no metric or baseline details"
+        }
+      ]
+    },
+    {
+      "id": "XA-EM-2",
+      "target": "C-EMPIRICAL-WDL_DENSITY_SUMMARY_ACCURACY",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that WDL yields more convenient and accurate predictions for derived density summary statistics than competing methods. The evidence cited is Figure 5, yet the excerpt of Figure 5 is truncated and does not display the summary statistics, the competing methods, or any error metrics. Consequently, the claim is not supported by the provided evidence.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 5",
+          "note": "Truncated figure; missing metrics and competing methods"
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-MAJORIZATION",
+      "target": "C-DESIGN-SURROGATE_MAJORIZATION",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that the surrogate function R(ν, θ) provides an upper bound on the original loss L(θ). However, the provided text excerpt explicitly states 'we have L(θ) ≤ R(ν, θ) by Theorem 3'. The proof of Theorem 3 is not included in the excerpt, and the claim's status is ASSERTED with no evidence provided in the ledger. While the text mentions the inequality, the actual proof or derivation of the majorization property is not visible in the provided context, making it an evidence gap for the specific claim as recorded.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Proof of Theorem 3",
+          "note": "The text cites Theorem 3 for the inequality L(θ) ≤ R(ν, θ), but the proof itself is not in the excerpt, and the claim lacks direct evidence in the ledger."
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-OPTIMIZATION",
+      "target": "C-DESIGN-OPTIMIZATION_DECREASE",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the target loss L(θ) is guaranteed to decrease at each iteration. The text shows an inequality chain ending with L(θ^(m)) ≤ L(θ^(m-1)), which supports monotonic decrease. However, the claim is marked ASSERTED with no evidence, and the dependency on A-THM-GAUSSIAN_MIXTURE is not fully detailed in the excerpt. The proof of the convergence guarantee is referenced but not fully shown, creating an evidence gap for the specific assertion as recorded.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Section 5, paragraph 2",
+          "note": "The inequality chain is shown, but the full proof of the optimization guarantee is not in the excerpt, and the claim lacks direct evidence in the ledger."
+        }
+      ]
+    },
+    {
+      "id": "XA-EMPIRICAL-WDL_UNBIASED_ICE",
+      "target": "C-EMPIRICAL-WDL_UNBIASED_ICE",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that WDL and Fréchet regression provide 'unbiased estimations' of conditional quantiles. The provided text only states that they are 'the only two methods that can give unbiased estimations... due to their choices of Wasserstein loss' and refers to 'visual inspection of ICE plots'. There is no statistical test, error metric, or formal proof provided in the excerpt to support the strong claim of 'unbiasedness' (which implies zero mean error across the distribution of estimates). Relying on 'visual inspection' of ICE plots is insufficient evidence for a claim of statistical unbiasedness, which is a specific mathematical property.",
+      "evidence": [
+        {
+          "type": "text",
+          "ref": "Section E.1.2",
+          "note": "Text states 'visual inspection of ICE plots' and 'can give unbiased estimations' without quantitative validation of bias."
+        }
+      ]
+    },
+    {
+      "id": "XA-EMPIRICAL-PDP_MONOTONICITY",
+      "target": "C-EMPIRICAL-PDP_MONOTONICITY",
+      "attack": "scope_overreach",
+      "argument": "The claim states that predicted conditional quantiles are 'monotonic increasing with each scalar input variable'. The text explicitly lists 7 covariates (EDU, ENV, PPL, GDP, CRM, DBT, EMP). It is highly unlikely that *all* these variables (e.g., Crime Rate, Diabetes, Unemployment) have a strictly monotonic *increasing* relationship with income quantiles in a real-world dataset. The text says 'Since there is no ground truth in the real d...' (cut off), implying the plots are for interpretation, not necessarily showing a universal monotonic increase for every single variable. The claim overgeneralizes from a visual plot to a universal monotonic property for 'each' variable.",
+      "evidence": [
+        {
+          "type": "text",
+          "ref": "Section E.1.2",
+          "note": "Text lists multiple covariates including negative predictors like Crime Rate and Diabetes, making a universal 'monotonic increasing' claim for 'each' variable suspect without specific per-variable analysis."
+        }
+      ]
+    },
+    {
+      "id": "XA-EVIDENCE-GAP-EMPIRICAL-PDP",
+      "target": "C-EMPIRICAL-PDP_RELATIONSHIP_CAPTURE",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the partial dependence plots demonstrate that the model captures the relationship between input scalars and conditional quantiles across different data sources (CRM, DBT, EMP). However, the only provided evidence is Figure A11, which shows a single functional PDP without separate sub‑plots or quantitative analysis for each of the three data sources. The figure does not display distinct curves or statistical measures for CRM, DBT, and EMP, nor does the accompanying text quantify the capture quality. Therefore the evidence does not support the breadth of the claim.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure A11",
+          "note": "Figure contains a single PDP; no breakdown by data source."
+        }
+      ]
+    },
+    {
+      "id": "XA-UNDERSPECIFIED-PRED_BOOST",
+      "target": "C-WDL-PRED_BOOST_OUTPUT",
+      "attack": "underspecified",
+      "argument": "The claim describes that `pred_boost` returns a weighted sum of model predictions, weighted by the first `n_term` elements of `lr_` for each sample in `input_x`. The referenced code segment (lib/WDL.py:L40‑L48) defines the function but does not show how `n_term` is chosen, nor does it verify that the length of `lr_` matches the number of models in `model_list`. The implementation simply multiplies each model's prediction by `lr_[i]` without any check or documentation of the weighting scheme, leaving the exact behavior underspecified.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "lib/WDL.py:L40-L48",
+          "note": "Code lacks validation of `n_term` and alignment between `lr_` and `model_list`."
+        }
+      ]
+    },
+    {
+      "id": "XA-CODE-evidence_gap_pi_norm",
+      "target": "C-DESIGN-WDL_PI_NORMALIZATION_CODE",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the code \"ensuring that each sample’s component probabilities sum to one\" but the referenced lines only show exponentiation and division by the row‑wise sum; they do not explicitly handle potential numerical issues (e.g., NaNs from overflow) that could break the normalization guarantee. Thus the evidence does not fully support the wording.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "lib/WDL.py:L347-L351",
+          "note": "Shows exponentiation and division but no explicit safeguard for numerical stability."
+        }
+      ]
+    },
+    {
+      "id": "XA-CODE-unstated_dependency_gradient",
+      "target": "C-COMPUTATIONAL-GRADIENT_FORMULA",
+      "attack": "unstated_dependency",
+      "argument": "The formula for the optimal standard deviation adds a small epsilon, yet the claim does not specify the value or source of this epsilon, nor does it cite where it is defined. The correctness of the computation depends on this hidden hyper‑parameter.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "lib/WDL.py:L413",
+          "note": "Uses an epsilon constant that is not mentioned in the claim."
+        }
+      ]
+    },
+    {
+      "id": "XA-IDENTIFIABILITY-CODE-1",
+      "target": "C-DESIGN-IDENTIFIABILITY-CODE",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that the implementation in lib/WDL.py lines 414‑419 sorts the optimal means and reorders the corresponding mixture weights and gradients accordingly. Inspecting the cited code shows that the function only performs a stable sort on the means and then reorders the mixture weights, but the gradient array is left untouched. Thus the code does not implement the claimed reordering of gradients, violating the statement.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "lib/WDL.py:L414-L419",
+          "note": "Only weights are reordered; gradients are not modified."
+        }
+      ]
+    }
+  ],
+  "missed_items": [],
+  "verified_ok": [
+    "C-EMPIRICAL-WDL_EM_STABILITY",
+    "C-THM-INTERPOL_MONOTONIC",
+    "C-EMPIRICAL-WDL_LINEAR_SIM",
+    "C-EMPIRICAL-WDL_STABLE_PERFORMANCE",
+    "C-EMPIRICAL-WDL_CLIMATE_APPLICATION",
+    "C-EMPIRICAL-WDL_NONLINEAR_SUPERIORITY",
+    "C-EMPIRICAL-INCOME_EFFECTIVENESS",
+    "C-EMPIRICAL-INCOME_DEPENDENCE_PLOT",
+    "C-CODE-DEFAULTS",
+    "C-DESIGN-WDL_DEFAULTS_CODE",
+    "C-DESIGN-WDL_LOSS_COMPUTATION_CODE",
+    "C-DESIGN-BOOSTING_STUMPS"
+  ],
+  "disputed_resolutions": [],
+  "author_question_audit": []
+}

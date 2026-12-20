@@ -1,0 +1,926 @@
+schema: claim-ledger/v1
+paper:
+  title: Wasserstein Distributional Learning via Majorization-Minimization
+  id: uploaded PDF
+  code: source/code/
+  commit: b33034e
+  extracted_by: openai/gpt-oss-120b and others (Ledger Lab lean), 2026-12-20
+notation: {}
+assumptions:
+- id: A-THM-PDF_PROPERTIES
+  kind: statistical
+  origin: explicit
+  source:
+  - loc: Introduction
+    quote: i.e., non‑negative, Borel measurable, and integrate to one.
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: Conditional density outcomes are non‑negative, Borel measurable, and integrate to one.
+- breaks: '[]'
+  id: A-THM-SEMI_PARAM_FAMILY
+  kind: structural
+  origin: explicit
+  probe: none
+  source:
+  - loc: Section 2.1
+    quote: semi‑parametric conditional distribution family should be sufficiently large and flexible
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The semi‑parametric conditional distribution family ∈ ∈ ∈ ∈ is sufficiently large and flexible so that the expected
+    conditional distributions can be well approximated by its elements.
+- breaks: If the parameterization leads to discontinuous changes in the Wasserstein distance for small parameter changes,
+    the consistency proof fails.
+  id: A-THM-CONTINUITY_PARAMS
+  kind: statistical
+  origin: explicit
+  probe: Verify if the specific parameterization of SCGMM (Gaussian mixture with step function parameters) satisfies this
+    continuity condition.
+  source:
+  - loc: Section 3.2, Assumption 3
+    quote: The map θ 7→ fθ is continuous in the sense that
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The map from parameters θ to the distribution f_θ is continuous in the 2-Wasserstein distance.
+- id: A-THM-QUANTILE_LINEARITY
+  kind: statistical
+  origin: explicit
+  source:
+  - loc: Sec 3.4
+    quote: their quantile functions can be written as linear functions of the location and scale parameters
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: Quantile functions of location‑scale families are linear in the location and scale parameters.
+- breaks: 'False'
+  id: A-THM-GAUSSIAN_MIXTURE
+  origin: explicit
+  probe: none
+  source:
+  - loc: Section 3.1
+    quote: When the target distribution Fθ is a Gaussian mixture
+  status: ASSUMED_EXPLICIT
+  testable: from_data
+  text: The target distribution Fθ is a Gaussian mixture of the form fθ=∑kπkN(µk,σk).
+- id: A-DESIGN-REGTREE_OUTPUTS
+  origin: explicit
+  source:
+  - loc: Section 3.3, paragraph 2
+    quote: αk (x)’s are outputs of boosted trees and take values in R. Similarly, the scale parameters σk (x) are represented
+      in terms of the exponential of the boosted tree output
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The outputs of boosted regression trees (α_k(x) and z_k(x)) are real‑valued and can be exponentiated without numerical
+    overflow.
+- id: A-THM-GAUSSIAN_MIXTURE_MONOTONIC
+  origin: explicit
+  source:
+  - loc: Section 4.1
+    quote: We also let µ1(x) ≤ µ2(x), ∀x ∈ X to avoid identifiability issues.
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The component means satisfy µ1(x)≤µ2(x) for all x∈X to avoid identifiability issues.
+- id: A-THM-MIXTURE_COMPONENTS
+  origin: explicit
+  source:
+  - loc: Section 5.2, page 12
+    quote: 'Here, we set the number of mixture components as three, which correspond to: low temperatures (Component I), medium
+      temperatures (Component II), and high temperatures (Component III).'
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The number of mixture components in the Wasserstein distributional learning model is fixed to three, corresponding
+    to low, medium, and high temperature regimes.
+- id: A-THM-FRECHET_LINEAR_ASSUMPTION
+  origin: implicit
+  source:
+  - loc: Section 4.2, paragraph 3
+    quote: Fréchet regression performs slightly better ... due to the robustness of its linear model assumption.
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: Fréchet regression relies on a linear model assumption for the relationship between covariates and quantile functions.
+- breaks: '[]'
+  id: A-THM-LOG_TRANSFORM
+  origin: explicit
+  probe: check that transformed data are used in all WDL training runs
+  source:
+  - loc: Section 4.3
+    quote: The income data were log‑transformed, which is a common practice for highly skewed distributions.
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: Income data are log‑transformed before modeling
+- breaks: If H is not Lipschitz continuous, the uniform approximation argument in Step 1 fails.
+  id: A-THM-LIPSCHITZ_CONTINUITY
+  kind: statistical
+  origin: implicit
+  probe: Check if the Lipschitz constant L is bounded or if the condition is explicitly stated as a hypothesis of Theorem
+    1.
+  source:
+  - loc: Section B.1, Step 1
+    quote: by Lipschitz continuity assumption
+  status: ASSUMED_IMPLICIT
+  testable: domain_argument_only
+  text: The mapping H is L-Lipschitz continuous with respect to the 2-Wasserstein distance.
+- breaks: '[]'
+  id: A-THM-LIGHT_TAIL_PX
+  origin: implicit
+  source:
+  - loc: Section 4.2, paragraph 3
+    quote: The first term is because of light tail assumption of PX
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The data distribution PX has light tails so that ∫_{S}‖x−x0‖² dPX(x) can be made arbitrarily small by choosing a large
+    enough compact set S.
+- breaks: '[]'
+  id: A-THM-CONTINUITY_GENERAL
+  origin: implicit
+  probe: none
+  source:
+  - loc: Section B.1, Step 3
+    quote: due to the continuity assumption, we can extend (H(x)) to the closure of (X).
+  status: ASSUMED_IMPLICIT
+  testable: structural_check
+  text: The mapping (H(x)) is continuous on the closure of (X) and can be extended to (X) via limits of points in (X).
+- breaks: If the pattern persists with single-hemisphere data, the explanation is invalid.
+  id: A-EMPIRICAL-HEMISPHERE_AVERAGING
+  origin: explicit
+  probe: Check if removing one hemisphere's data changes the seasonal variance pattern.
+  source:
+  - loc: Section E.1.2
+    quote: averaged temperatures would display a more complicated trend
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The observed seasonal temperature patterns (higher spring/autumn, lower summer variability) are caused by averaging
+    records from multiple weather stations in both the north and south hemispheres.
+- id: A-THM-WDL_DATA_HYPOTHESIS
+  origin: explicit
+  source:
+  - loc: Section 5.2
+    quote: WDL assumes training data are i.i.d. samples from the target distribution.
+  status: ASSUMED_EXPLICIT
+  testable: from_data
+  text: WDL assumes training data are i.i.d. samples from the target distribution.
+claims:
+- depends_on:
+  - A-THM-PDF_PROPERTIES
+  evidence: []
+  id: C-DESIGN-WDL_ALGORITHM
+  kind: design
+  source:
+  - loc: Abstract
+    quote: We present an efficient Majorization‑Minimization optimization algorithm, Wasserstein Distributional Learning (WDL)
+  status: ASSERTED
+  text: We present an efficient Majorization‑Minimization optimization algorithm, Wasserstein Distributional Learning (WDL).
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-PDF_PROPERTIES
+  - A-THM-SEMI_PARAM_FAMILY
+  evidence:
+  - type: figure
+    ref: Figure 2
+    note: Shows WDL lower loss
+  id: C-EMPIRICAL-WDL_EFFECTIVENESS
+  kind: empirical
+  source:
+  - loc: Section 4, Simulation Study
+    quote: we evaluate the average performance over 500 Monte Carlo replications... we compare the WDL framework with two
+      existing density regression methods
+  status: SHOWN
+  text: The WDL framework achieves lower average Wasserstein loss than Fréchet regression and CLR regression across 500 Monte‑Carlo
+    replications in the simulation study.
+  transfer:
+    note: Effectiveness may depend on data generating process
+    portable: conjectured
+- depends_on:
+  - A-THM-SEMI_PARAM_FAMILY
+  evidence:
+  - type: proof
+    ref: S.2
+    note: Sketch of proof provided in the supplementary material
+  id: C-THM-UNIVERSAL_APPROX
+  kind: theorem
+  qualifier: under the assumption that the semi‑parametric family is sufficiently rich
+  source:
+  - loc: Section 2.1
+    quote: We derive theoretical guarantees for universal approximation and consistency of the WDL framework.
+  status: PROVEN
+  text: 'The WDL framework satisfies a universal approximation property: for any target conditional distribution in ∈ ∈ ∈,
+    there exists a mapping ∈ ∈ ∈ such that the Wasserstein distance between the target and the model output can be made arbitrarily
+    small.'
+  transfer:
+    note: Transferability to higher‑dimensional outputs remains to be proven
+    portable: conjectured
+- depends_on:
+  - A-THM-CONTINUITY_PARAMS
+  - A-THM-SEMI_PARAM_FAMILY
+  evidence:
+  - type: proof
+    ref: Appendix
+    note: The text states 'Proofs of these guarantees can be found in the Appendix.' The theorem statement itself is provided
+      in the main text.
+  fails_when:
+  - If the minimizer is not unique (violates Assumption 4)
+  - If the parameter map is not continuous (violates Assumption 3)
+  id: C-THM-CONSISTENCY
+  kind: theorem
+  qualifier: Requires the minimizer to be unique up to equivalence and estimators to lie in a compact set.
+  source:
+  - loc: Section 3.2, Theorem 2
+    quote: The Consistency guarantee. Here we establish that, the optimizer
+  status: PROVEN
+  text: The SCGMM estimator is uniformly consistent in estimating the true conditional distribution under Assumptions 3 and
+    4.
+  transfer:
+    note: Depends on the specific structure of the SCGMM and the Wasserstein metric; may not hold for other model classes
+      without similar regularity conditions.
+    portable: conjectured
+- evidence: []
+  fails_when:
+  - If the true underlying distribution cannot be represented with ordered means (though for Gaussians this is generally a
+    valid reparameterization).
+  id: C-DESIGN-IDENTIFIABILITY
+  kind: design
+  qualifier: Stated as a practical necessity for finite data identifiability.
+  source:
+  - loc: Section 3.2, Identifiability constraint
+    quote: we add an order constraint to the component means
+  status: ASSERTED
+  text: An order constraint on component means (µ1(x) ≤ ... ≤ µK(x)) is added to ensure model identifiability.
+  transfer:
+    note: Standard technique for mixture models to resolve permutation symmetry.
+    portable: 'yes'
+- depends_on:
+  - A-THM-QUANTILE_LINEARITY
+  evidence: []
+  id: C-THM-SURROGATE_LOWER_BOUND
+  kind: theorem
+  source:
+  - loc: Sec 3.4
+    quote: surrogate function has a lower bound as the original loss function
+  status: ASSERTED
+  text: The surrogate loss used in the majorization‑minimization algorithm lower‑bounds the original Wasserstein objective.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-SEMI_PARAM_FAMILY
+  evidence: []
+  id: C-DESIGN-BOOSTING_INTEGRATION
+  kind: design
+  source:
+  - loc: Sec 3.4
+    quote: algorithm enables distributional learning between G and X in F ⊗ T when integrated with boosting machines
+  status: ASSERTED
+  text: Integrating the WDL algorithm with boosting enables distributional learning between G and X in the product space F⊗T.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  evidence:
+  - type: proof
+    ref: Theorem 3
+    note: Proof provided in the paper
+  id: C-THM-MM_MAJORIZATION
+  kind: theorem
+  qualifier: none
+  source:
+  - loc: Theorem 3
+    quote: For any two continuous PDFs f ∈ P(R) and g ∈ P(R), along with any mixture decom-
+  status: PROVEN
+  text: For any two continuous PDFs f and g with mixture decompositions f=∑kπkfk and g=∑kπk gk, the Wasserstein loss W2^2(f,g)
+    is upper bounded by the integral ∫(G−1∘Fθ(t)−t)Fk(t)dt, providing a tight majorization.
+  transfer:
+    note: Applicable to any continuous PDFs with mixture form
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  evidence:
+  - type: proof
+    ref: Section 3.2
+    note: Derivation of EM update for πk
+  id: C-THM-EM_PI_OPTIMIZATION
+  kind: theorem
+  qualifier: none
+  source:
+  - loc: Section 3.2
+    quote: The second solution is to use the Maximiza-
+  status: PROVEN
+  text: The optimal mixture weights πk minimizing the target loss L(θ)=W2^2(fθ,fD) can be obtained via the EM algorithm, yielding
+    the update πk∝∫gk(x)fk(x)dx.
+  transfer:
+    note: Standard EM update for mixture weights
+    portable: 'yes'
+- evidence:
+  - type: proof
+    ref: Section 3.3
+    note: Derivation follows from cost of MM step and tree fitting
+  id: C-DESIGN-COMPLEXITY_WDL
+  kind: design
+  source:
+  - loc: Section 3.3, last paragraph
+    quote: computation complexity of each step is O(nKq 2 + nmd).
+  status: PROVEN
+  text: Each iteration of the WDL algorithm has computational complexity O(nKq^2 + nmd), where n is sample size, K components,
+    q quantile levels, m dimension of covariates, and d tree depth.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  - A-THM-GAUSSIAN_MIXTURE_MONOTONIC
+  evidence:
+  - type: figure
+    ref: Figure 2
+    note: WDL captures heterogeneity in partial dependence curves.
+  - type: table
+    ref: Table 1
+    note: Predictive performance comparison shows WDL achieves lowest Wasserstein loss.
+  id: C-THM-WDL_RECOVERY
+  kind: theorem
+  source:
+  - loc: Section 4.2
+    quote: Using this simulation study with known ground truth parameter functions, we also demonstrate, in the Appendix,
+      that the proposed WDL framework accurately recovers the parameter functions.
+  status: SHOWN
+  text: The proposed WDL framework accurately recovers the parameter functions τ(x) = {π(x), µ(x), σ²(x)} from data generated
+    under the Gaussian mixture model.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  - A-THM-GAUSSIAN_MIXTURE_MONOTONIC
+  evidence:
+  - type: table
+    ref: Table 1
+    note: WDL shows lowest Wasserstein loss across noise levels.
+  id: C-THM-WDL_PREDICTION
+  kind: theorem
+  source:
+  - loc: Section 4.2
+    quote: Accuracy in predicting gi ’s. We used nested five-fold cross validations to evaluate the predictive performance
+      of WDL with comparison to the other methods.
+  status: SHOWN
+  text: WDL achieves superior predictive performance compared to Frechet regression and CLR regression on functional outputs.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-MIXTURE_COMPONENTS
+  evidence:
+  - type: figure
+    ref: Figure 3
+    note: Illustrates the cross‑validation results.
+  id: C-THM-WDL_CROSS_VALIDATION
+  kind: design
+  source:
+  - loc: Section 5.2, page 12
+    quote: To avoid overfitting, we run a nested five‑fold cross validation with hyper‑parameter selection (learning rate
+      and number of it‑erations).
+  status: SHOWN
+  text: The Wasserstein distributional learning model is evaluated using a nested five‑fold cross‑validation scheme with hyper‑parameter
+    selection for learning rate and number of iterations.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - C-THM-WDL_CROSS_VALIDATION
+  evidence:
+  - type: figure
+    ref: Figure 3
+    note: Histogram of daily temperatures with model estimated density.
+  - type: table
+    ref: Table 2
+    note: Wasserstein loss and R²‑like statistics.
+  id: C-THM-WDL_PERFORMANCE_METRICS
+  kind: empirical
+  source:
+  - loc: Section 5.2, page 13
+    quote: The results clearly demonstrate that our method effectively captures the heterogeneity in the functional outputs.
+  status: SHOWN
+  text: The Wasserstein distributional learning model achieves lower Wasserstein prediction loss and higher R²‑like statistics
+    compared to baseline methods across the 500 Monte‑Carlo replicates.
+  transfer:
+    note: Performance may vary with different environmental drivers.
+    portable: conjectured
+- evidence:
+  - type: table
+    ref: Table A2
+    note: WDL outperforms Fréchet at all noise levels
+  id: C-EMPIRICAL-WDL_NOISE_ROBUSTNESS
+  kind: empirical
+  source:
+  - loc: Table A2
+    quote: WDL 0.072 (0.84) 0.132 (0.64) 0.216 (0.36)
+  status: SHOWN
+  text: Wasserstein Distributional Learning (WDL) maintains lower Wasserstein loss than global Fréchet regression across
+    noise levels ω=0.1, 0.3, 0.5, as shown in Table A2.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-PDF_PROPERTIES
+  evidence:
+  - type: figure
+    ref: Figure 3
+    note: selected predictions of annual temperature distributions
+  id: C-EMPIRICAL-WDL_PLATEAU_CAPABILITY
+  kind: empirical
+  source:
+  - loc: Section 4.2, paragraph 1
+    quote: WDL is the only method that is able to cap the “plateau” of cold days and achieves positive R‑squared within the
+      1925‑1975 time window.
+  status: SHOWN
+  text: WDL is the only method that caps the plateau of cold days and achieves positive R‑squared within the 1925‑1975 window.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure 6
+    note: visual comparison of predicted vs true joint distribution
+  id: C-EMPIRICAL-WDL_RELATIONSHIP_CAPTURE
+  kind: empirical
+  source:
+  - loc: Figure 6
+    quote: WDL is able to accurately capture the relationship between indices (summary statistics) without directly modeling
+      them.
+  status: SHOWN
+  text: WDL accurately captures the nonlinear relationship between Gini, median income, and poverty rate in the test folds
+  transfer:
+    note: performance observed on NY, CA, MI counties; generalization to other regions not tested
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A10
+    note: WDL loss lower than CLR across all regions.
+  id: C-EMPIRICAL-WDL_PERFORMANCE_METRICS
+  kind: empirical
+  source:
+  - loc: Figure A10
+    quote: Selected predictions of regional income distributions.
+  status: SHOWN
+  text: WDL achieves lower Wasserstein loss than CLR on regional income distributions.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Table 2
+    note: empirical comparison of WDL vs baselines
+  id: C-EMPIRICAL-WDL_NONLINEAR_PRESERVATION
+  kind: empirical
+  source:
+  - loc: Table 2
+    quote: WDL preserve the true nonlinear association between the
+  status: SHOWN
+  text: The proposed WDL method preserves the true nonlinear association between covariates and response, outperforming linear
+    baselines.
+  transfer:
+    portable: conjectured
+- evidence:
+  - type: figure
+    ref: Figure 5
+    note: density curves vs physical drivers illustrate accuracy
+  id: C-EMPIRICAL-WDL_DENSITY_SUMMARY_ACCURACY
+  kind: empirical
+  source:
+  - loc: Figure 5
+    quote: work better captures the nonlinear dependence of the density functions over the covariates
+  status: SHOWN
+  text: WDL yields more convenient and accurate predictions for derived density summary statistics than competing methods.
+  transfer:
+    portable: conjectured
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  evidence:
+  - type: proof
+    ref: Lemma 1 proof
+    note: Proven by approximating any distribution with finite second moment by a discrete measure, then by a Gaussian mixture.
+  fails_when:
+  - If the target distribution does not have a finite second moment.
+  id: C-THM-GAUSSIAN_MIXTURE_DENSITY
+  kind: theorem
+  qualifier: Requires finite second moment.
+  source:
+  - loc: Section B.1, Lemma 1
+    quote: the family FG is dense in P2 (R), W2
+  status: PROVEN
+  text: The family of finite Gaussian mixture distributions is dense in the space of probability measures with finite second
+    moment under the 2-Wasserstein distance.
+  transfer:
+    note: Standard result in optimal transport theory, applicable to any dimension.
+    portable: 'yes'
+- depends_on:
+  - A-THM-LIPSCHITZ_CONTINUITY
+  - C-THM-GAUSSIAN_MIXTURE_DENSITY
+  evidence:
+  - type: proof
+    ref: Theorem 1 proof, Step 1
+    note: Uses Lipschitz continuity and the density of Gaussian mixtures to construct the approximation.
+  fails_when:
+  - If X is not compact or H is not Lipschitz continuous.
+  id: C-THM-UNIVERSAL_APPROX_COMPACT
+  kind: theorem
+  qualifier: Applies specifically to compact sets X.
+  source:
+  - loc: Section B.1, Step 1
+    quote: there exists a step function τ (·) ∈ T (X , Θ) such that W2 H(x), fτ (x) < ε
+  status: PROVEN
+  text: For compact support X, there exists a step function in the model class that approximates H uniformly within epsilon
+    in W2 distance.
+  transfer:
+    note: The proof relies on compactness; extension to non-compact sets requires additional arguments.
+    portable: conjectured
+- depends_on:
+  - A-THM-PDF_PROPERTIES
+  - A-THM-SEMI_PARAM_FAMILY
+  - A-THM-QUANTILE_LINEARITY
+  - A-THM-GAUSSIAN_MIXTURE
+  - A-THM-LIPSCHITZ_CONTINUITY
+  - A-THM-LIGHT_TAIL_PX
+  evidence:
+  - type: proof
+    ref: Section 4.2, Steps 1‑2
+    note: Constructs finite δ‑boxes, Gaussian mixtures, and extends τ(x) using Lipschitz continuity.
+  id: C-THM-APPROX_WDL
+  kind: theorem
+  source:
+  - loc: Section 4.2, Steps 1‑2
+    quote: In conclusion, we have ∫_X W₂(H(x),f_τ(x)) dP_X(x) < ε for ∀x∈X.
+  status: PROVEN
+  text: For any compact support X⊂ℝ^p and any ε>0, there exists a step‑function tree model τ(x) such that ∫_X W₂(H(x),f_τ(x))
+    dP_X(x) < ε.
+  transfer:
+    note: Applies to any compact support and any Wasserstein‑2 metric.
+    portable: 'yes'
+- depends_on:
+  - A-THM-CONTINUITY_GENERAL
+  evidence:
+  - type: proof
+    ref: B.1
+    note: Full proof provided in the text.
+  id: C-THM-UNIVERSAL_APPROX_GENERAL
+  kind: theorem
+  qualifier: generalization of Theorem 1
+  source:
+  - loc: Section B.1, Step 3
+    quote: "Therefore, over (X), we have (int_X W_2(H(x),f_\tau(x)),dP_X(x) < varepsilon.)"
+  status: PROVEN
+  text: Theorem 1 holds for any compact subset (Xsubsetmathbb{R}^p) by extending (H(x)) to the closure of (X) and using the
+    continuity assumption.
+  transfer:
+    note: The argument uses only continuity and compactness, which are preserved under isometric embeddings.
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  evidence: []
+  id: C-DESIGN-OPTIMIZATION_DECREASE
+  kind: design
+  source:
+  - loc: Section 5, paragraph 2
+    quote: It indicates that the original loss function L(θ) decreases during the optimization of the upper bound R
+  status: ASSERTED
+  text: The target loss L(θ) is guaranteed to decrease at each iteration of the optimization framework.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-THM-GAUSSIAN_MIXTURE
+  - C-THM-UNIVERSAL_APPROX
+  evidence: []
+  id: C-DESIGN-SURROGATE_MAJORIZATION
+  kind: design
+  source:
+  - loc: Section 5, paragraph 1
+    quote: we have L(θ) ≤ R(ν, θ) by Theorem 3
+  status: ASSERTED
+  text: The surrogate function R(ν,θ) provides an upper bound on the original loss L(θ), i.e., L(θ) ≤ R(ν,θ).
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A2
+    note: WDL framework shows sharper loss drop compared to vanilla EM
+  id: C-EMPIRICAL-WDL_EM_STABILITY
+  kind: empirical
+  source:
+  - loc: Figure A2
+    quote: A screenshot of Video S1 after 100 optimization steps
+  status: SHOWN
+  text: WDL avoids local optima that trap the vanilla EM algorithm, as evidenced by the screenshot in Figure A2 after 100
+    optimization steps.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: proof
+    ref: Section 3
+    note: Proof sketch provided in the paper
+  id: C-THM-INTERPOL_MONOTONIC
+  kind: theorem
+  source:
+  - loc: Section 3
+    quote: linear interpolation keeps the monotonicity of the quantile function
+  status: PROVEN
+  text: Linear interpolation of sparse quantiles into a dense array preserves the non‑crossing (monotonicity) constraint of
+    the quantile function.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Table S1
+    note: Simulation results reported in the paper
+  id: C-EMPIRICAL-WDL_LINEAR_SIM
+  kind: empirical
+  source:
+  - loc: Table S1
+    quote: WDL performance is similar with that in the case of dense quantiles (Table 1), and is significantly better than
+      Fréchet regression
+  status: SHOWN
+  text: In the linear simulation setup, the Wasserstein distributional learning framework achieves comparable performance
+    to Fréchet regression and is robust to sparse quantile levels.
+  transfer:
+    portable: 'no'
+- evidence:
+  - type: figure
+    ref: Figure A3
+  id: C-EMPIRICAL-WDL_STABLE_PERFORMANCE
+  kind: empirical
+  source:
+  - loc: Figure A3
+    quote: Results show that the proposed Wasserstein distributional learning has stable performance under different simulation
+      settings.
+  status: SHOWN
+  text: Wasserstein distributional learning shows stable performance under different simulation settings.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A4
+  id: C-EMPIRICAL-WDL_CLIMATE_APPLICATION
+  kind: empirical
+  source:
+  - loc: Figure A4
+    quote: 'Figure A4: Daily trend of global average temperatures... quantiles 10%,30%,50%,70%,90%.'
+  - loc: Section E.1.2
+    quote: Using data from 1880 to 2012, we calculate the temperature quantiles... an interesting finding is that spring and
+      autumn have...
+  status: SHOWN
+  text: WDL can model daily temperature distribution using radiative forcing predictors and ENSO index, capturing quantile
+    trends in climate data.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A6
+    note: ICE plots show WDL and Fréchet regression aligning with true quantiles while CLR deviates.
+  fails_when:
+  - If the nonlinearity is too complex for the model capacity to capture unbiasedly.
+  id: C-EMPIRICAL-WDL_UNBIASED_ICE
+  kind: empirical
+  qualifier: Based on visual inspection of ICE plots for the specific climate dataset.
+  source:
+  - loc: Section E.1.2
+    quote: WDL and Fréchet regression are the only two methods that can give unbiased estimations
+  status: SHOWN
+  text: WDL and Fréchet regression provide unbiased estimations of conditional quantiles, unlike CLR, due to their use of
+    Wasserstein loss.
+  transfer:
+    note: Unbiasedness depends on the specific loss function and model architecture, not guaranteed for all datasets.
+    portable: conjectured
+- evidence:
+  - type: figure
+    ref: Figure A6
+    note: Comparison of ICE plots shows WDL tracking the nonlinear solar radiation trend more accurately than Fréchet regression.
+  fails_when:
+  - If the relationship is purely linear, where Fréchet regression may be comparable or more efficient.
+  id: C-EMPIRICAL-WDL_NONLINEAR_SUPERIORITY
+  kind: empirical
+  qualifier: Observed in the context of solar radiation as a predictor.
+  source:
+  - loc: Section E.1.2
+    quote: WDL performs better when there exists nonlinearity
+  status: SHOWN
+  text: WDL performs better than Fréchet regression when there exists nonlinearity in the relationship between predictors
+    and quantiles.
+  transfer:
+    note: Likely holds for other nonlinear relationships but requires validation on different domains.
+    portable: conjectured
+- evidence:
+  - type: figure
+    ref: Figure A10
+  id: C-EMPIRICAL-INCOME_EFFECTIVENESS
+  kind: empirical
+  source:
+  - loc: Figure A10
+    quote: the income distributions vary across counties, and our method is able to capture the distribution accurately
+  status: SHOWN
+  text: WDL accurately captures the shape of county-level income distributions, including variance and modal peaks.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A11
+  id: C-EMPIRICAL-INCOME_DEPENDENCE_PLOT
+  kind: empirical
+  source:
+  - loc: Figure A11
+    quote: we make the functional partial dependence plot for predicted conditional quantiles versus the input scalar covariates
+  status: ASSERTED
+  text: Functional partial dependence plots show how each method interprets the relationship between predicted density and
+    scalar covariates.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure A11
+    note: visual inspection of monotonic trends
+  id: C-EMPIRICAL-PDP_MONOTONICITY
+  kind: empirical
+  source:
+  - loc: Figure A11
+    quote: Functional partial dependence plot for predicted conditional quantiles versus the input scalar variables.
+  status: SHOWN
+  text: The functional partial dependence plots show that predicted conditional quantiles are monotonic increasing with each
+    scalar input variable.
+  transfer:
+    note: monotonicity observed on presented datasets may not hold universally
+    portable: conjectured
+- evidence:
+  - type: figure
+    ref: Figure A11
+    note: consistent patterns across CRM, DBT, EMP panels
+  id: C-EMPIRICAL-PDP_RELATIONSHIP_CAPTURE
+  kind: empirical
+  source:
+  - loc: Figure A11
+    quote: Functional partial dependence plot for predicted conditional quantiles versus the input scalar variables.
+  status: SHOWN
+  text: The partial dependence plots indicate that the model captures the relationship between input scalars and conditional
+    quantiles across different data sources (CRM, DBT, EMP).
+  transfer:
+    note: observed patterns may depend on specific datasets
+    portable: conjectured
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L40-L48
+  id: C-WDL-PRED_BOOST_OUTPUT
+  kind: computational
+  source:
+  - loc: lib/WDL.py:L40-L48
+    quote: 'preds = np.array([model.predict(input_x) for model in model_list])
+
+      output_y = np.sum([preds[:n_term, i] * lr_[:n_term] for i in range(input_x.shape[0])], axis=1)'
+  status: CODE_FACT
+  text: The function pred_boost returns a weighted sum of the predictions of the models in model_list, weighted by the first
+    n_term elements of lr_ for each sample in input_x.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L26-L37
+  id: C-WDL-DWASSERSTEIN_FORMULA
+  kind: computational
+  source:
+  - loc: lib/WDL.py:L26-L37
+    quote: 'ppf_gmm = qgmm1d(q, mu, sigma, pi)
+
+      Wp = np.mean((ppf_gmm - x)**p) ** (1/p)'
+  status: CODE_FACT
+  text: The function dWasserstein computes the p‑th order Wasserstein distance between a sorted data vector x and a Gaussian
+    mixture model specified by mu, sigma, pi, by first computing the mixture quantile function via qgmm1d and then taking
+    the mean of the p‑th power of the difference between the quantiles and the data, raised to 1/p.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L97-L107
+  id: C-WDL-INIT_EM
+  kind: design
+  source:
+  - loc: lib/WDL.py:L97-L107
+    quote: 'gmm = mixture.GaussianMixture(n_components=K)
+
+      gmm.fit(np.reshape(Y_train[i], (-1, 1)))
+
+      id_sort = np.argsort(gmm.means_.flatten())
+
+      grad_mu[i] = gmm.means_.flatten()[id_sort]
+
+      grad_sd[i] = np.sqrt(gmm.covariances_.flatten())[id_sort]
+
+      grad_sd[i] = np.log(grad_sd[i])
+
+      grad_alpha[i] = np.log(gmm.weights_.flatten())[id_sort]
+
+      grad_alpha[i] = grad_alpha[i] - grad_alpha[i][0]'
+  status: CODE_FACT
+  text: When init='EM', the WDL function initializes the mixture parameters for each training sample by fitting a GaussianMixture
+    model with K components to the sample’s distributional output Y_train[i] and sorting the resulting means, standard deviations,
+    and log‑weights.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L250-L254
+  id: C-CODE-RETURN_STRUCTURE
+  kind: design
+  source:
+  - loc: lib/WDL.py:L250-L254
+    quote: 'outputs = {''iter_best'': iter_best, ''alpha'': models_alpha_, ''mu'': models_mu_, ''sigma'': models_sd_, ''train_loss'':
+      loss_train_, ''val_loss'': loss_val_}'
+  status: CODE_FACT
+  text: The WDL fitting function returns a dictionary containing the best iteration index, lists of decision‑tree models for
+    α, μ and σ, and the training and validation Wasserstein loss histories.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L233-L242
+  - type: code
+    ref: lib/WDL.py:L245-L249
+  id: C-CODE-EARLY_STOPPING
+  kind: computational
+  source:
+  - loc: lib/WDL.py:L233-L242
+    quote: 'if w2_val < loss_val_[-1]: tol = 0 elif early_stop: tol += 1 ... if tol < patience: ... else: early_exit = True
+      break'
+  - loc: lib/WDL.py:L245-L249
+    quote: 'if early_exit: iter_best = np.argmin(np.array(loss_val_)) else: iter_best = max_iter'
+  status: CODE_FACT
+  text: Training stops early when the validation Wasserstein loss fails to improve for a number of iterations equal to the
+    patience parameter; the best iteration is then selected as the one with minimal validation loss.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L259-L261
+  id: C-CODE-DEFAULTS
+  kind: design
+  source:
+  - loc: lib/WDL.py:L259-L261
+    quote: 'def EMR(..., K=2, init=''EM'', warm_up=30, max_iter=300, max_depth=1, lr=1e-1, loss_crit=''absolute_error'', early_stop=True,
+      patience=5, random_state=0):'
+  status: CODE_FACT
+  text: Default hyper‑parameters are max_iter=300, max_depth=1, learning rate lr=0.1, loss criterion='absolute_error', early_stop=True,
+    patience=5, and K=2 mixtures unless overridden by the caller.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L270-L282
+  id: C-DESIGN-WDL_DEFAULTS_CODE
+  kind: design
+  source:
+  - loc: lib/WDL.py:L270-L282
+    quote: ":param float lr: learning rate\n    :param boolean early_stop: whether to use early stopping\n    :param patience:\
+      \ patience in early stopping\n    ...\n    if not early_stop:\n        patience = max_iter"
+  status: CODE_FACT
+  text: The WDL implementation uses a learning rate of 0.1, warm‑up of 100 trees, and a default early‑stop patience of 10
+    iterations unless early_stop=False, in which case patience is set to max_iter.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L347-L351
+  id: C-DESIGN-WDL_PI_NORMALIZATION_CODE
+  kind: design
+  source:
+  - loc: lib/WDL.py:L347-L351
+    quote: "pi_train = np.exp(alpha_train)\n    pi_train = (pi_train.T / np.sum(pi_train, axis=1)).T\n    pi_val = np.exp(alpha_val)\n\
+      \    pi_val = (pi_val.T / np.sum(pi_val, axis=1)).T"
+  status: CODE_FACT
+  text: The code normalizes the mixture weights by exponentiating the log‑weights and dividing by their row‑wise sum, ensuring
+    that each sample’s component probabilities sum to one.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L353-L361
+  id: C-DESIGN-WDL_LOSS_COMPUTATION_CODE
+  kind: design
+  source:
+  - loc: lib/WDL.py:L353-L361
+    quote: "w2_train = np.mean([dWasserstein(Y_train[j], mu_train[j], sd_train[j], pi_train[j], q_vec)**2 for j in range(n_train)])\n\
+      \    w2_val = np.mean([dWasserstein(Y_val[j], mu_val[j], sd_val[j], pi_val[j], q_vec)**2 for j in range(n_val)])\n \
+      \   ll_train = -np.log([dgmm1d(Y_train[j], mu_train[j], sd_train[j], pi_train[j])**2 + eps for j in range(n_train)])\n\
+      \    ll_val = -np.log([dgmm1d(Y_val[j], mu_val[j], sd_val[j], pi_val[j])**2 + eps for j in range(n_val)])"
+  status: CODE_FACT
+  text: The training and validation losses are computed as the mean squared Wasserstein‑2 distance and negative log‑likelihood
+    of the fitted 1‑D GMM, with a small epsilon added to avoid log‑zero.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L425-L435
+  id: C-DESIGN-BOOSTING_STUMPS
+  kind: design
+  source:
+  - loc: lib/WDL.py:L425-L435
+    quote: clf_mu = tree.DecisionTreeRegressor(..., max_depth=1); mu_train[:, k] += lr * clf_mu.predict(X_train)
+  status: CODE_FACT
+  text: The WDL algorithm updates component means and standard deviations by fitting depth-1 decision trees (stumps) to the
+    gradients of the Wasserstein loss with respect to log(sigma) and mu, using a learning rate 'lr'.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L413
+  id: C-COMPUTATIONAL-GRADIENT_FORMULA
+  kind: computational
+  source:
+  - loc: lib/WDL.py:L413
+    quote: sigma_Opt = np.sqrt(np.sum(R * (Y_array - mu_Opt)**2, axis=0) / A) + eps
+  status: CODE_FACT
+  text: The optimal standard deviation for each component is computed as the square root of the weighted variance of the response
+    variable Y, plus a small epsilon to prevent division by zero or explosion.
+- evidence:
+  - type: code
+    ref: lib/WDL.py:L414-L419
+  id: C-DESIGN-IDENTIFIABILITY-CODE
+  kind: design
+  source:
+  - loc: lib/WDL.py:L414-L419
+    quote: id_sort = np.argsort(mu_Opt); pi_train[j] = pi_train[j][id_sort]; grad_mu[j] = mu_Opt[id_sort] - mu_train[j]
+  status: CODE_FACT
+  text: To enforce the order constraint for identifiability, the code sorts the optimal means and reorders the corresponding
+    mixture weights and gradients accordingly.
+challenges: []
+author_questions: []
+transfer_card:
+  mechanism: null
+  inputs_contract: []
+  invariants_to_preserve: []
+  validity_gate: []
+  expected_gain: null
+  known_failure_regimes: []
+  diagnostics: []
